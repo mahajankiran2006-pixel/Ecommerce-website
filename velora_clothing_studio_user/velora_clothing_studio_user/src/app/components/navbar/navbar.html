@@ -1,0 +1,33 @@
+<nav class="navbar glass">
+    <div class="nav-container">
+        <div class="logo" routerLink="/home">
+            <img src="logo.png" alt="Velora">
+        </div>
+
+        <div class="nav-links">
+            <a routerLink="/home" routerLinkActive="active">Store</a>
+            <a routerLink="/orders" *ngIf="authService.user$ | async" routerLinkActive="active">My Orders</a>
+        </div>
+
+        <div class="nav-actions">
+            <div class="cart-icon" routerLink="/cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge" *ngIf="(cartService.cartItems$ | async)?.length">{{ (cartService.cartItems$ |
+                    async)?.length }}</span>
+            </div>
+
+            <ng-container *ngIf="authService.user$ | async as user; else noUser">
+                <div class="user-info">
+                    <span class="username">{{ user.displayName }}</span>
+                    <button (click)="logout()" class="logout-btn">Logout</button>
+                </div>
+            </ng-container>
+
+            <ng-template #noUser>
+                <button routerLink="/login" class="login-btn">Login</button>
+            </ng-template>
+        </div>
+    </div>
+</nav>
+
+<!-- Font Awesome for icons (added to index.html would be better but I'll use it here or add to index) -->

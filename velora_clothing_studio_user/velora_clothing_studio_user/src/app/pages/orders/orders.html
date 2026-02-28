@@ -1,0 +1,48 @@
+<app-navbar></app-navbar>
+
+<div class="orders-container">
+    <h1>My Orders</h1>
+
+    <div class="orders-list" *ngIf="orders$ | async as orders; else loading">
+        <div class="order-card glass" *ngFor="let order of orders">
+            <div class="order-header">
+                <div class="order-id">Order #{{ order.id }}</div>
+                <div class="order-date">{{ order.orderDate.toDate() | date:'medium' }}</div>
+                <div class="order-status" [class]="order.status">{{ order.status | titlecase }}</div>
+            </div>
+
+            <div class="order-items">
+                <div class="order-item" *ngFor="let item of order.items">
+                    <img [src]="item.image" [alt]="item.name">
+                    <div class="item-info">
+                        <div class="item-name">{{ item.name }}</div>
+                        <div class="item-meta">
+                            Qty: {{ item.quantity }} |
+                            <span *ngIf="item.size">Size: {{ item.size }}</span>
+                        </div>
+                    </div>
+                    <div class="item-price">{{ (item.price * item.quantity) | currency:'INR' }}</div>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <div class="total-label">Total Amount</div>
+                <div class="total-amount">{{ order.totalAmount | currency:'INR' }}</div>
+            </div>
+        </div>
+
+        <div *ngIf="orders.length === 0" class="no-orders glass">
+            <i class="fas fa-box-open"></i>
+            <p>You haven't placed any orders yet.</p>
+            <button routerLink="/home" class="primary-btn">Go Shopping</button>
+        </div>
+    </div>
+</div>
+
+<ng-template #loading>
+    <div class="loading-container">
+        <div class="loader"></div>
+    </div>
+</ng-template>
+
+<app-footer></app-footer>

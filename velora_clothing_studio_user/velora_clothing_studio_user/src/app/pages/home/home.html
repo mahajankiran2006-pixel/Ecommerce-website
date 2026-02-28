@@ -1,0 +1,79 @@
+<app-navbar></app-navbar>
+
+<div class="home-container">
+    <div class="hero-section">
+        <h1>Welcome to Velora Clothing Studio</h1>
+        <p>Discover the latest trends in premium fashion.</p>
+    </div>
+
+    <div class="shop-actions">
+        <div class="categories-tabs" *ngIf="categories$ | async as categories">
+            <button [class.active]="(selectedCategory$ | async) === 'All'" (click)="filterByCategory('All')">
+                All Products
+            </button>
+            <button *ngFor="let cat of categories" [class.active]="(selectedCategory$ | async) === cat.name"
+                (click)="filterByCategory(cat.name)">
+                {{ cat.name }}
+            </button>
+        </div>
+
+        <div class="filter-controls">
+            <div class="search-bar">
+                <input type="text" placeholder="Search products..." (input)="onSearch($event)">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <select (change)="filterBySize($any($event.target).value)">
+                        <option value="All">All Sizes</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-grid" *ngIf="filteredProducts$ | async as products; else loading">
+        <div class="product-card glass" *ngFor="let product of products">
+            <div class="product-image" [routerLink]="['/product', product.id]">
+                <img [src]="product.images[0]" [alt]="product.name">
+                <button class="wishlist-btn" (click)="$event.stopPropagation(); toggleWishlist(product.id!)"
+                    [class.active]="wishlistService.isInWishlist(product.id!)">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+            <div class="product-info">
+                <h3 [routerLink]="['/product', product.id]">{{ product.name }}</h3>
+                <p class="price">{{ product.price | currency:'INR' }}</p>
+
+                <div class="card-actions">
+                    <div class="quantity-selector">
+                        <button (click)="updateQuantity(product.id!, -1)">-</button>
+                        <span>{{ quantities[product.id!] || 1 }}</span>
+                        <button (click)="updateQuantity(product.id!, 1)">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" (click)="addToCart(product)">
+                        <i class="fas fa-cart-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="products.length === 0" class="no-results">
+            <p>No products found matching your search.</p>
+            <button (click)="seedData()" class="primary-btn">Seed Sample Products</button>
+        </div>
+    </div>
+
+    <ng-template #loading>
+        <div class="loading-skeletons">
+            <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+        </div>
+    </ng-template>
+</div>
+
+<app-footer></app-footer>

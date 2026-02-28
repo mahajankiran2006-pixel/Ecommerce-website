@@ -1,0 +1,95 @@
+<app-navbar></app-navbar>
+
+<div class="details-container" *ngIf="product$ | async as product; else loading">
+    <div class="product-main">
+        <div class="gallery">
+            <div class="thumbnails">
+                <img *ngFor="let img of product.images" [src]="img" (click)="selectImage(img)"
+                    [class.active]="selectedImage === img">
+            </div>
+            <div class="main-image">
+                <img [src]="selectedImage" alt="Product Image">
+            </div>
+        </div>
+
+        <div class="info">
+            <h1>{{ product.name }}</h1>
+            <p class="price">{{ product.price | currency:'INR' }}</p>
+
+            <div class="options">
+                <div class="sizes">
+                    <h4>Size:</h4>
+                    <div class="size-list">
+                        <button *ngFor="let s of (product.size | array)" (click)="selectedSize = s"
+                            [class.selected]="selectedSize === s">
+                            {{ s }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="colors">
+                    <h4>Color:</h4>
+                    <div class="color-list">
+                        <div *ngFor="let c of product.colors" class="color-circle" [style.background-color]="c"
+                            (click)="selectedColor = c" [class.selected]="selectedColor === c">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="purchase-actions">
+                <div class="quantity">
+                    <button (click)="updateQuantity(-1)">-</button>
+                    <span>{{ quantity }}</span>
+                    <button (click)="updateQuantity(1)">+</button>
+                </div>
+                <button class="add-to-cart-btn primary-btn" (click)="addToCart(product)">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="feedback-section">
+        <h2>Reviews</h2>
+
+        <div class="add-feedback" *ngIf="authService.user$ | async">
+            <h4>Write a Review</h4>
+            <div class="rating-input">
+                <select [(ngModel)]="newFeedback.rating">
+                    <option [value]="5">5 Stars</option>
+                    <option [value]="4">4 Stars</option>
+                    <option [value]="3">3 Stars</option>
+                    <option [value]="2">2 Stars</option>
+                    <option [value]="1">1 Star</option>
+                </select>
+            </div>
+            <textarea [(ngModel)]="newFeedback.comment" placeholder="Tell us about your experience..."></textarea>
+            <button (click)="submitFeedback(product.id!)" class="primary-btn">Submit Review</button>
+        </div>
+
+        <div class="feedback-list">
+            <div class="feedback-item glass" *ngFor="let f of feedback$ | async">
+                <div class="feedback-header">
+                    <span class="user">{{ f.userName }}</span>
+                    <span class="rating">
+                        <i class="fas fa-star" *ngFor="let i of [1,2,3,4,5]" [class.filled]="i <= f.rating"></i>
+                    </span>
+                </div>
+                <p class="comment">{{ f.comment }}</p>
+                <span class="date">{{ f.date.toDate() | date:'mediumDate' }}</span>
+            </div>
+            <div *ngIf="(feedback$ | async)?.length === 0" class="no-feedback">
+                No reviews yet. Be the first to review!
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #loading>
+    <div class="loading-container">
+        <div class="loader"></div>
+    </div>
+</ng-template>
+
+<app-footer></app-footer>

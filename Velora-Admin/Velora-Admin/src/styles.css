@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #40245a;
+  --primary-light: #5a3a7a;
+  --primary-dark: #2a183d;
+  --accent-color: #ffc107;
+  --text-main: #2d1a44;
+  --text-muted: #7f8c8d;
+  --bg-main: #fdfbff;
+  --bg-card: #ffffff;
+  --error: #ff4757;
+  --success: #2ed573;
+  --border: rgba(64, 36, 90, 0.1);
+  --shadow-sm: 0 4px 10px rgba(64, 36, 90, 0.05);
+  --shadow-md: 0 10px 25px rgba(64, 36, 90, 0.1);
+  --shadow-lg: 0 20px 50px rgba(64, 36, 90, 0.15);
+  --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+button {
+  cursor: pointer;
+  transition: var(--transition);
+  outline: none;
+  border: none;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.primary-btn {
+  background: var(--primary-color);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.primary-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dcdde1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
